@@ -1,0 +1,209 @@
+```html id="modernshop01"
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Modern Shop</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', Arial, sans-serif;
+  background: #fafafa;
+  color: #111;
+}
+
+/* 헤더 */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background: white;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.cart-btn {
+  background: black;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+/* 메인 */
+.container {
+  padding: 40px;
+}
+
+/* 상품 */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.img {
+  height: 180px;
+  background: #eee;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.name {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.price {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+}
+
+/* 장바구니 */
+.cart {
+  position: fixed;
+  right: -320px;
+  top: 0;
+  width: 320px;
+  height: 100%;
+  background: white;
+  border-left: 1px solid #eee;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.cart.open {
+  right: 0;
+}
+
+.cart h3 {
+  margin-top: 0;
+}
+
+.cart-item {
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+
+.total {
+  margin-top: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MODERN SHOP</div>
+  <button class="cart-btn" onclick="toggleCart()">Cart 🛒</button>
+</header>
+
+<div class="container">
+  <div class="products" id="products"></div>
+</div>
+
+<div class="cart" id="cart">
+  <h3>장바구니</h3>
+  <div id="cart-items"></div>
+  <div class="total" id="total"></div>
+</div>
+
+<script>
+const products = [
+  { id: 1, name: "미니멀 티셔츠", price: 19000 },
+  { id: 2, name: "와이드 팬츠", price: 39000 },
+  { id: 3, name: "스니커즈", price: 69000 },
+  { id: 4, name: "캡 모자", price: 15000 }
+];
+
+const productEl = document.getElementById("products");
+const cartEl = document.getElementById("cart");
+const cartItemsEl = document.getElementById("cart-items");
+const totalEl = document.getElementById("total");
+
+/* 상품 렌더 */
+products.forEach(p => {
+  const div = document.createElement("div");
+  div.className = "card";
+  div.innerHTML = `
+    <div class="img"></div>
+    <div class="name">${p.name}</div>
+    <div class="price">${p.price.toLocaleString()}원</div>
+    <button onclick="add(${p.id})">Add to Cart</button>
+  `;
+  productEl.appendChild(div);
+});
+
+/* 장바구니 추가 */
+function add(id) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(id);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+/* 장바구니 표시 */
+function renderCart() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cartItemsEl.innerHTML = "";
+
+  let total = 0;
+
+  cart.forEach(id => {
+    const item = products.find(p => p.id === id);
+    total += item.price;
+
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.textContent = item.name + " - " + item.price + "원";
+    cartItemsEl.appendChild(div);
+  });
+
+  totalEl.textContent = "총합: " + total.toLocaleString() + "원";
+}
+
+/* 열고 닫기 */
+function toggleCart() {
+  cartEl.classList.toggle("open");
+  renderCart();
+}
+</script>
+
+</body>
+</html>
+```
